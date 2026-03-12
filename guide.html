@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sonic Decompilation Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Sonic CD Decompilation Guide</h1>
+  <hr>
+
+  <h2>Requirements</h2>
+  <ol>
+    <li><a href="https://git-scm.com/download/win" target="_blank">Git for Windows</a></li>
+    <li><a href="https://cmake.org/download/" target="_blank">CMake</a> - In the installer, select <strong>"Add CMake to the system PATH for all users"</strong>.</li>
+    <li><a href="https://visualstudio.microsoft.com/vs/" target="_blank">Visual Studio 2022</a> - In the installer, select the <strong>"Desktop development with C++"</strong> workload.</li>
+    <li>
+      Create a folder on <code>C:\</code> for easy access. <strong>The folder name must not contain spaces.</strong><br>
+      ❌ <code>C:\Sonic CD</code> &nbsp; ✅ <code>C:\SonicCD</code>
+    </li>
+    <li>
+      Open that folder (referred to as <code>vcpkg</code> from here on), click the address bar, type <code>cmd</code>, and press Enter.
+      In the terminal, run:<br><br>
+      <code>git clone https://github.com/microsoft/vcpkg</code><br><br>
+      Then create a second folder on <code>C:\</code> (e.g. <code>C:\SonicCD</code>, no spaces) and run:<br><br>
+      <code>git clone --recursive https://github.com/RSDKModding/RSDKv3-Decompilation</code><br><br>
+      Close the terminal when done.
+    </li>
+    <li>
+      Inside the <code>vcpkg</code> folder, find and run <code>bootstrap-vcpkg.bat</code>. This will install vcpkg.
+    </li>
+  </ol>
+
+  <hr>
+
+  <h2>vcpkg &amp; CMake Setup</h2>
+  <p>Open a terminal from the <code>vcpkg</code> folder address bar (same as step 5) and run:</p>
+  <p><code>vcpkg.exe install glew sdl2 libogg libtheora libvorbis --triplet=x64-windows-static</code></p>
+  <p>
+    Once finished, navigate to <code>vcpkg\installed\x64-windows-static\include</code> and copy those files into your <code>SonicCD</code> folder.
+  </p>
+  <p>Open a terminal from the <code>SonicCD</code> folder and run:</p>
+  <p>
+    <code>cmake -Bbuild -DCMAKE_TOOLCHAIN_FILE=<strong>[YOUR VCPKG PATH]</strong>/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows-static -DCMAKE_PREFIX_PATH=<strong>[YOUR VCPKG PATH]</strong>/installed/x64-windows-static/</code>
+  </p>
+  <p>Replace <code>[YOUR VCPKG PATH]</code> with the full path to your <code>vcpkg</code> folder (e.g. <code>C:/vcpkg</code>). Then run:</p>
+  <p><code>cmake --build build --config release</code></p>
+  <p>
+    If you get an error, make sure Visual Studio 2022 is installed with the <strong>Desktop development with C++</strong> component (see step 3).
+  </p>
+  <p>When complete, navigate to <code>build\release</code> - your <code>.exe</code> is there.</p>
+
+  <hr>
+
+  <h2>Getting the RSDK File</h2>
+  <p>
+    The decompilation still needs the original <code>.rsdk</code> data file. You can obtain it from:
+  </p>
+  <ul>
+    <li>The <strong>Android version</strong> of Sonic CD - see <a href="https://gamebanana.com/tuts/14942" target="_blank"> extraction guide on GameBanana</a>.</li>
+    <li>The <strong>Sonic CD Steam version</strong> (if you owned it before SEGA delisted it).</li>
+    <li>The <strong>Sonic CD PC version</strong> by Christian Whitehead.</li>
+  </ul>
+  <p>
+    Once you have the <code>.rsdk</code> file, copy it into <code>build\release</code>, run <code>RSDKv3.exe</code>, and enjoy!
+  </p>
+  <p>
+    For easy mod management, it's highly recommended to install the
+    <a href="https://gamebanana.com/tools/6446" target="_blank">Sonic CD Mod Manager</a>.
+  </p>
+
+  <h3>Recommended Mods</h3>
+  <p>
+    If you're looking for a Sonic CD experience similar to Sonic Forever/Absolute, try:</p>
+    <ul>
+    <li><a href="https://gamebanana.com/mods?q=sonic+cd+me" target="_blank">Sonic CD ME</a></li>
+    <li><a href="https://gamebanana.com/mods?q=scd+restored" target="_blank">SCD Restored</a>.</p></li>
+    
+<footer style="margin-top: 20px; padding-bottom: 40px; font-size: 0.85em; color: #888;">
+  <hr style="border: none; border-top: 1px solid #444; margin: 10px 0;">
+  Made with ♡ by <a href="http://tomandesmsh.github.io/tomandesmsh" target="_blank">tomandesMSH</a>
+</footer></body>
+</html>
